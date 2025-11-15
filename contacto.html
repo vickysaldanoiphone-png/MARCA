@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Contacto - Mi Marca</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="logo">Mi Marca</div>
+        
+            <button id="hamburger" class="hamburger" aria-label="Abrir menú" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav" id="main-nav">
+                <a href="index.html">Inicio</a>
+                <a href="productos.html">Productos</a>
+                <a href="nosotros.html">Nosotros</a>
+                <a href="contacto.html">Contacto</a>
+                <a href="promociones.html">Promociones</a>
+            </nav>
+            <a class="btn btn-primary" href="productos.html">Comprar</a>
+        </div>
+    </header>
+
+
+    <main>
+        <section class="contacto-page container">
+            <h1>Contactanos</h1>
+            <p class="subtitle">Estamos para ayudarte. Completá el formulario y te respondemos a la brevedad.</p>
+
+            <div class="contacto-wrapper">
+                <div class="contact-info">
+                    <h3>Información de contacto</h3>
+                    <div class="info-item">
+                        <strong>📧 Email:</strong>
+                        <p>info@mimarca.com</p>
+                    </div>
+                    <div class="info-item">
+                        <strong>📞 Teléfono:</strong>
+                        <p>+54 11 1234-5678</p>
+                    </div>
+                    <div class="info-item">
+                        <strong>📍 Dirección:</strong>
+                        <p>Av. Ejemplo 1234, CABA<br>Buenos Aires, Argentina</p>
+                    </div>
+                    <div class="info-item">
+                        <strong>🕐 Horarios:</strong>
+                        <p>Lunes a Viernes: 9:00 - 18:00<br>Sábados: 10:00 - 14:00</p>
+                    </div>
+                </div>
+
+                <form id="contact-form" class="contact-form">
+                    <div class="form-group">
+                        <label for="nombre">Nombre completo *</label>
+                        <input type="text" id="nombre" name="nombre" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="telefono">Teléfono</label>
+                        <input type="tel" id="telefono" name="telefono">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="asunto">Asunto *</label>
+                        <select id="asunto" name="asunto" required>
+                            <option value="">Seleccionar...</option>
+                            <option value="consulta">Consulta general</option>
+                            <option value="producto">Información de producto</option>
+                            <option value="pedido">Estado de pedido</option>
+                            <option value="reclamo">Reclamo</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="mensaje">Mensaje *</label>
+                        <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-submit">Enviar mensaje</button>
+                    
+                    <div id="form-message" class="form-message"></div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p class="copyright">&copy; <span id="year"></span> Mi Marca. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Toggle menú hamburguesa
+        (function(){
+          const burger = document.getElementById('hamburger');
+          const nav = document.getElementById('main-nav');
+
+          function toggleMenu(){
+            const open = nav.classList.toggle('open');
+            burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+            burger.classList.toggle('is-active', open);
+          }
+
+          burger.addEventListener('click', toggleMenu);
+
+          nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+            if(nav.classList.contains('open')) toggleMenu();
+          }));
+
+          document.addEventListener('keydown', (e) => {
+            if(e.key === 'Escape' && nav.classList.contains('open')) toggleMenu();
+          });
+
+          document.addEventListener('click', (e) => {
+            if(nav.classList.contains('open') && !nav.contains(e.target) && !burger.contains(e.target)){
+              toggleMenu();
+            }
+          });
+        })();
+
+        // jQuery - Validación y envío de formulario
+        $(document).ready(function(){
+            $('#contact-form').submit(function(e){
+                e.preventDefault();
+                
+                const nombre = $('#nombre').val().trim();
+                const email = $('#email').val().trim();
+                const asunto = $('#asunto').val();
+                const mensaje = $('#mensaje').val().trim();
+                
+                // Validaciones básicas
+                if(nombre === '' || email === '' || asunto === '' || mensaje === ''){
+                    mostrarMensaje('Por favor completá todos los campos obligatorios.', 'error');
+                    return;
+                }
+                
+                if(!validarEmail(email)){
+                    mostrarMensaje('Por favor ingresá un email válido.', 'error');
+                    return;
+                }
+                
+                // Simular envío exitoso
+                $('.btn-submit').text('Enviando...').prop('disabled', true);
+                
+                setTimeout(function(){
+                    mostrarMensaje('¡Mensaje enviado exitosamente! Te responderemos pronto.', 'success');
+                    $('#contact-form')[0].reset();
+                    $('.btn-submit').text('Enviar mensaje').prop('disabled', false);
+                }, 1500);
+            });
+            
+            function validarEmail(email){
+                const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return re.test(email);
+            }
+            
+            function mostrarMensaje(texto, tipo){
+                const $mensaje = $('#form-message');
+                $mensaje.text(texto)
+                    .removeClass('success error')
+                    .addClass(tipo)
+                    .fadeIn();
+                
+                setTimeout(function(){
+                    $mensaje.fadeOut();
+                }, 5000);
+            }
+        });
+    </script>
+</body>
+</html>

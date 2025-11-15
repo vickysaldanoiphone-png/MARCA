@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Nosotros - Mi Marca</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="logo">Mi Marca</div>
+        
+            <button id="hamburger" class="hamburger" aria-label="Abrir menú" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav" id="main-nav">
+                <a href="index.html">Inicio</a>
+                <a href="productos.html">Productos</a>
+                <a href="nosotros.html">Nosotros</a>
+                <a href="contacto.html">Contacto</a>
+                <a href="promociones.html">Promociones</a>
+            </nav>
+            <a class="btn btn-primary" href="productos.html">Comprar</a>
+        </div>
+    </header>
+
+
+    <main>
+        <section class="about-section container">
+            <h1>Sobre Nosotros</h1>
+
+            <p>
+                Mi Marca nace en 2020 con la misión de ofrecer productos de calidad que reflejen tu estilo personal. 
+                Nos apasiona crear diseños únicos y funcionales que se adapten a tu vida cotidiana. 
+                Desde nuestros inicios, hemos trabajado con los mejores materiales y proveedores para garantizar 
+                que cada producto que llega a tus manos cumple con nuestros altos estándares de calidad.
+                <br><br>
+                Creemos que la sostenibilidad y la responsabilidad social son fundamentales. Por eso, implementamos 
+                prácticas eco-amigables en toda nuestra cadena de producción. Nuestro equipo está comprometido con 
+                brindar una experiencia de compra excepcional, desde la selección del producto hasta el servicio post-venta.
+                <br><br>
+                Hoy somos una marca reconocida en el país, con miles de clientes satisfechos que confían en nosotros. 
+                Gracias por ser parte de nuestra historia y ayudarnos a crecer día a día.
+            </p>
+
+            <div class="values">
+                <h2>Nuestros Valores</h2>
+                <div class="grid">
+                    <div class="value-card">
+                        <h3>Calidad</h3>
+                        <p>Productos testeados y certificados con los más altos estándares.</p>
+                    </div>
+                    <div class="value-card">
+                        <h3>Innovación</h3>
+                        <p>Diseños modernos que marcan tendencia.</p>
+                    </div>
+                    <div class="value-card">
+                        <h3>Sostenibilidad</h3>
+                        <p>Comprometidos con el medio ambiente.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p class="copyright">&copy; <span id="year"></span> Mi Marca. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Toggle menú hamburguesa
+        (function(){
+          const burger = document.getElementById('hamburger');
+          const nav = document.getElementById('main-nav');
+
+          function toggleMenu(){
+            const open = nav.classList.toggle('open');
+            burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+            burger.classList.toggle('is-active', open);
+          }
+
+          burger.addEventListener('click', toggleMenu);
+
+          nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+            if(nav.classList.contains('open')) toggleMenu();
+          }));
+
+          document.addEventListener('keydown', (e) => {
+            if(e.key === 'Escape' && nav.classList.contains('open')) toggleMenu();
+          });
+
+          document.addEventListener('click', (e) => {
+            if(nav.classList.contains('open') && !nav.contains(e.target) && !burger.contains(e.target)){
+              toggleMenu();
+            }
+          });
+        })();
+    </script>
+</body>
+</html>

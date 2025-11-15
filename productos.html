@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Productos - Mi Marca</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="logo">Mi Marca</div>
+        
+            <button id="hamburger" class="hamburger" aria-label="Abrir menú" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav" id="main-nav">
+                <a href="index.html">Inicio</a>
+                <a href="productos.html">Productos</a>
+                <a href="nosotros.html">Nosotros</a>
+                <a href="contacto.html">Contacto</a>
+                <a href="promociones.html">Promociones</a>
+            </nav>
+            <a class="btn btn-primary" href="productos.html">Comprar</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="productos-page container">
+            <h1>Nuestros Productos</h1>
+
+            <div class="productos-grid">
+                <article class="card producto-item">
+                    <div class="thumb" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+                    <h3>Producto Premium 1</h3>
+                    <p class="price">$2,500</p>
+                    <p>Diseño exclusivo con materiales de primera calidad.</p>
+                    <button class="btn btn-add">Agregar al carrito</button>
+                </article>
+
+                <article class="card producto-item">
+                    <div class="thumb" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+                    <h3>Producto Premium 2</h3>
+                    <p class="price">$3,200</p>
+                    <p>Estilo moderno y elegante para cualquier ocasión.</p>
+                    <button class="btn btn-add">Agregar al carrito</button>
+                </article>
+
+                <article class="card producto-item">
+                    <div class="thumb" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
+                    <h3>Producto Premium 3</h3>
+                    <p class="price">$1,800</p>
+                    <p>Perfecta combinación de diseño y funcionalidad.</p>
+                    <button class="btn btn-add">Agregar al carrito</button>
+                </article>
+
+                <article class="card producto-item">
+                    <div class="thumb" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);"></div>
+                    <h3>Producto Básico 1</h3>
+                    <p class="price">$900</p>
+                    <p>Funcional y accesible para el día a día.</p>
+                    <button class="btn btn-add">Agregar al carrito</button>
+                </article>
+
+                <article class="card producto-item">
+                    <div class="thumb" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);"></div>
+                    <h3>Producto Básico 2</h3>
+                    <p class="price">$1,100</p>
+                    <p>Calidad y precio justo.</p>
+                    <button class="btn btn-add">Agregar al carrito</button>
+                </article>
+
+                <article class="card producto-item">
+                    <div class="thumb" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);"></div>
+                    <h3>Producto en Oferta 1</h3>
+                    <p class="price"><span class="old-price">$2,000</span> $1,400</p>
+                    <p>30% de descuento - Stock limitado!</p>
+                    <button class="btn btn-add">Agregar al carrito</button>
+                </article>
+
+                <article class="card producto-item">
+                    <div class="thumb" style="background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);"></div>
+                    <h3>Producto en Oferta 2</h3>
+                    <p class="price"><span class="old-price">$1,500</span> $999</p>
+                    <p>35% de descuento - Últimas unidades!</p>
+                    <button class="btn btn-add">Agregar al carrito</button>
+                </article>
+
+                <article class="card producto-item">
+                    <div class="thumb" style="background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);"></div>
+                    <h3>Producto Premium 4</h3>
+                    <p class="price">$2,800</p>
+                    <p>Edición limitada con acabados exclusivos.</p>
+                    <button class="btn btn-add">Agregar al carrito</button>
+                </article>
+
+                <article class="card producto-item">
+                    <div class="thumb" style="background: linear-gradient(135deg, #ff6e7f 0%, #bfe9ff 100%);"></div>
+                    <h3>Producto Básico 3</h3>
+                    <p class="price">$850</p>
+                    <p>Simple y efectivo.</p>
+                    <button class="btn btn-add">Agregar al carrito</button>
+                </article>
+            </div>
+
+            <div class="cart-summary">
+                <h3>Carrito: <span id="cart-count">0</span> producto(s)</h3>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p class="copyright">&copy; <span id="year"></span> Mi Marca. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Toggle menú hamburguesa
+        (function(){
+          const burger = document.getElementById('hamburger');
+          const nav = document.getElementById('main-nav');
+
+          function toggleMenu(){
+            const open = nav.classList.toggle('open');
+            burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+            burger.classList.toggle('is-active', open);
+          }
+
+          burger.addEventListener('click', toggleMenu);
+
+          nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+            if(nav.classList.contains('open')) toggleMenu();
+          }));
+
+          document.addEventListener('keydown', (e) => {
+            if(e.key === 'Escape' && nav.classList.contains('open')) toggleMenu();
+          });
+
+          document.addEventListener('click', (e) => {
+            if(nav.classList.contains('open') && !nav.contains(e.target) && !burger.contains(e.target)){
+              toggleMenu();
+            }
+          });
+        })();
+
+        // jQuery - Agregar al carrito
+        $(document).ready(function(){
+            let cartCount = 0;
+
+            $('.btn-add').click(function(){
+                cartCount++;
+                $('#cart-count').text(cartCount);
+                
+                $(this).text('✓ Agregado').css('background', '#4caf50');
+                
+                setTimeout(() => {
+                    $(this).text('Agregar al carrito').css('background', '');
+                }, 1500);
+            });
+        });
+    </script>
+</body>
+</html>

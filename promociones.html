@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Promociones - Mi Marca</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="logo">Mi Marca</div>
+        
+            <button id="hamburger" class="hamburger" aria-label="Abrir menú" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav" id="main-nav">
+                <a href="index.html">Inicio</a>
+                <a href="productos.html">Productos</a>
+                <a href="nosotros.html">Nosotros</a>
+                <a href="contacto.html">Contacto</a>
+                <a href="promociones.html">Promociones</a>
+            </nav>
+            <a class="btn btn-primary" href="productos.html">Comprar</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="promo-section container">
+            <h1>Calculadora de Promociones</h1>
+
+            <!-- Promoción 1: 2x1 con 50% -->
+            <div class="promo-card">
+                <h2>🎁 Llevá 2 productos y obtené 50% en el segundo</h2>
+                <div class="calc-group">
+                    <label for="precio1">Precio del producto ($)</label>
+                    <input type="number" id="precio1" placeholder="Ej: 2500" min="0" step="0.01">
+                </div>
+                <button class="btn-calc" id="calc-promo1">Calcular</button>
+                <div class="result" id="result1">
+                    <p><strong>Precio 1° producto:</strong> $<span id="res1-precio1">0</span></p>
+                    <p><strong>Precio 2° producto (50% OFF):</strong> $<span id="res1-precio2">0</span></p>
+                    <p class="total">TOTAL: $<span id="res1-total">0</span></p>
+                    <p style="color: var(--muted); font-size: 0.9rem;">Ahorraste: $<span id="res1-ahorro">0</span></p>
+                </div>
+            </div>
+
+            <!-- Promoción 2: 3x2 -->
+            <div class="promo-card">
+                <h2>🛍️ 3x2 en productos seleccionados</h2>
+                <div class="calc-group">
+                    <label for="precio2">Precio del producto ($)</label>
+                    <input type="number" id="precio2" placeholder="Ej: 1500" min="0" step="0.01">
+                </div>
+                <button class="btn-calc" id="calc-promo2">Calcular</button>
+                <div class="result" id="result2">
+                    <p><strong>Precio por unidad:</strong> $<span id="res2-precio">0</span></p>
+                    <p><strong>3 productos:</strong> Pagás solo 2</p>
+                    <p class="total">TOTAL: $<span id="res2-total">0</span></p>
+                    <p style="color: var(--muted); font-size: 0.9rem;">Ahorraste: $<span id="res2-ahorro">0</span></p>
+                </div>
+            </div>
+
+            <!-- Promoción 3: 10% desc por compras mayores -->
+            <div class="promo-card">
+                <h2>💰 10% de descuento por compras mayores a $30.000</h2>
+                <div class="calc-group">
+                    <label for="monto3">Monto de tu compra ($)</label>
+                    <input type="number" id="monto3" placeholder="Ej: 35000" min="0" step="0.01">
+                </div>
+                <button class="btn-calc" id="calc-promo3">Calcular</button>
+                <div class="result" id="result3">
+                    <p><strong>Subtotal:</strong> $<span id="res3-subtotal">0</span></p>
+                    <p><strong>Descuento (10%):</strong> $<span id="res3-descuento">0</span></p>
+                    <p class="total">TOTAL: $<span id="res3-total">0</span></p>
+                    <p id="res3-mensaje" style="color: var(--muted); font-size: 0.9rem;"></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <div class="footer-col">
+                <h4>Mi Marca</h4>
+                <p>Calidad y estilo desde 2020</p>
+            </div>
+            <div class="footer-col">
+                <h4>Links</h4>
+                <a href="index.html">Inicio</a>
+                <a href="productos.html">Productos</a>
+                <a href="nosotros.html">Nosotros</a>
+                <a href="contacto.html">Contacto</a>
+                <a href="promociones.html">Promociones</a>
+            </div>
+            <div class="footer-col">
+                <h4>Contacto</h4>
+                <p>Email: info@mimarca.com</p>
+                <p>Tel: +54 11 1234-5678</p>
+            </div>
+        </div>
+        <div class="container">
+            <p class="copyright">&copy; <span id="year"></span> Mi Marca. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Toggle menú hamburguesa
+        (function(){
+          const burger = document.getElementById('hamburger');
+          const nav = document.getElementById('main-nav');
+
+          function toggleMenu(){
+            const open = nav.classList.toggle('open');
+            burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+            burger.classList.toggle('is-active', open);
+          }
+
+          burger.addEventListener('click', toggleMenu);
+
+          nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+            if(nav.classList.contains('open')) toggleMenu();
+          }));
+
+          document.addEventListener('keydown', (e) => {
+            if(e.key === 'Escape' && nav.classList.contains('open')) toggleMenu();
+          });
+
+          document.addEventListener('click', (e) => {
+            if(nav.classList.contains('open') && !nav.contains(e.target) && !burger.contains(e.target)){
+              toggleMenu();
+            }
+          });
+        })();
+
+        // jQuery - Calculadoras de promociones
+        $(document).ready(function(){
+    
+            // Promoción 1: 2do producto al 50%
+            $('#calc-promo1').click(function(){
+                const precio = parseFloat($('#precio1').val());
+                
+                if(!precio || precio <= 0){
+                    alert('Por favor ingresá un precio válido.');
+                    return;
+                }
+
+                const precio2do = precio * 0.5;
+                const total = precio + precio2do;
+                const ahorro = precio - precio2do;
+
+                $('#res1-precio1').text(precio.toFixed(2));
+                $('#res1-precio2').text(precio2do.toFixed(2));
+                $('#res1-total').text(total.toFixed(2));
+                $('#res1-ahorro').text(ahorro.toFixed(2));
+
+                $('#result1').addClass('show').hide().fadeIn(300);
+            });
+
+            // Promoción 2: 3x2
+            $('#calc-promo2').click(function(){
+                const precio = parseFloat($('#precio2').val());
+                
+                if(!precio || precio <= 0){
+                    alert('Por favor ingresá un precio válido.');
+                    return;
+                }
+
+                const total = precio * 2; // pagás solo 2
+                const ahorro = precio; // te ahorras 1 producto
+
+                $('#res2-precio').text(precio.toFixed(2));
+                $('#res2-total').text(total.toFixed(2));
+                $('#res2-ahorro').text(ahorro.toFixed(2));
+
+                $('#result2').addClass('show').hide().fadeIn(300);
+            });
+
+            // Promoción 3: 10% desc si es mayor a $30000
+            $('#calc-promo3').click(function(){
+                const monto = parseFloat($('#monto3').val());
+                
+                if(!monto || monto <= 0){
+                    alert('Por favor ingresá un monto válido.');
+                    return;
+                }
+
+                let descuento = 0;
+                let mensaje = '';
+
+                if(monto >= 30000){
+                    descuento = monto * 0.10;
+                    mensaje = '¡Descuento aplicado!';
+                } else {
+                    mensaje = 'El monto debe ser mayor a $30.000 para aplicar el descuento.';
+                }
+
+                const total = monto - descuento;
+
+                $('#res3-subtotal').text(monto.toFixed(2));
+                $('#res3-descuento').text(descuento.toFixed(2));
+                $('#res3-total').text(total.toFixed(2));
+                $('#res3-mensaje').text(mensaje);
+
+                $('#result3').addClass('show').hide().fadeIn(300);
+            });
+
+        });
+    </script>
+</body>
+</html>

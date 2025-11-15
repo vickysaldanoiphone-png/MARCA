@@ -1,0 +1,163 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Mi Marca - Inicio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <div class="logo">Mi Marca</div>
+        
+            <button id="hamburger" class="hamburger" aria-label="Abrir menú" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav" id="main-nav">
+                <a href="index.html">Inicio</a>
+                <a href="productos.html">Productos</a>
+                <a href="nosotros.html">Nosotros</a>
+                <a href="contacto.html">Contacto</a>
+                <a href="promociones.html">Promociones</a>
+            </nav>
+            <a class="btn btn-primary" href="productos.html">Comprar</a>
+        </div>
+    </header>
+
+
+    <main>
+        <section class="hero">
+            <div class="container hero-inner">
+                <h1 id="hero-title">Calidad y estilo que te representan</h1>
+                
+                <div class="font-controls">
+                    <button id="aumentar-letra">+ Agrandar</button>
+                    <button id="reducir-letra">- Achicar</button>
+                </div>
+                
+                <p id="hero-text">Diseños pensados para tu día a día. Envíos a todo el país.</p>
+                <a class="btn btn-cta" href="productos.html">Ver colección</a>
+            </div>
+        </section>
+
+        <section id="destacados" class="productos container">
+            <h2>Nuestros destacados</h2>
+            <div class="grid">
+                <article class="card">
+                    <div class="thumb" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+                    <h3>Producto Premium 1</h3>
+                    <p class="price">$2,500</p>
+                    <p>Diseño exclusivo con materiales de primera calidad.</p>
+                    <a class="btn" href="productos.html">Ver detalles</a>
+                </article>
+                <article class="card">
+                    <div class="thumb" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+                    <h3>Producto Premium 2</h3>
+                    <p class="price">$3,200</p>
+                    <p>Estilo moderno y elegante para cualquier ocasión.</p>
+                    <a class="btn" href="productos.html">Ver detalles</a>
+                </article>
+                <article class="card">
+                    <div class="thumb" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
+                    <h3>Producto Premium 3</h3>
+                    <p class="price">$1,800</p>
+                    <p>Perfecta combinación de diseño y funcionalidad.</p>
+                    <a class="btn" href="productos.html">Ver detalles</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="about-preview container">
+            <h2>¿Por qué elegirnos?</h2>
+            <div class="features">
+                <div class="feature">
+                    <h3>✓ Calidad garantizada</h3>
+                    <p>Productos testeados y certificados</p>
+                </div>
+                <div class="feature">
+                    <h3>✓ Envíos rápidos</h3>
+                    <p>Llegamos a todo el país en 48hs</p>
+                </div>
+                <div class="feature">
+                    <h3>✓ Atención personalizada</h3>
+                    <p>Estamos para ayudarte siempre</p>
+                </div>
+            </div>
+            <a class="btn" href="nosotros.html">Conocer más</a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p class="copyright">&copy; <span id="year"></span> Mi Marca. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Toggle menú hamburguesa
+        (function(){
+          const burger = document.getElementById('hamburger');
+          const nav = document.getElementById('main-nav');
+
+          function toggleMenu(){
+            const open = nav.classList.toggle('open');
+            burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+            burger.classList.toggle('is-active', open);
+          }
+
+          burger.addEventListener('click', toggleMenu);
+
+          nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+            if(nav.classList.contains('open')) toggleMenu();
+          }));
+
+          document.addEventListener('keydown', (e) => {
+            if(e.key === 'Escape' && nav.classList.contains('open')) toggleMenu();
+          });
+
+          document.addEventListener('click', (e) => {
+            if(nav.classList.contains('open') && !nav.contains(e.target) && !burger.contains(e.target)){
+              toggleMenu();
+            }
+          });
+        })();
+
+        // jQuery - Controlar tamaño de letra del título y subtítulo del hero
+        $(document).ready(function(){
+            let tamañoTitulo = 2;
+            let tamañoTexto = 1.1;
+            const minSizeTitulo = 1.4;
+            const maxSizeTitulo = 3.2;
+            const minSizeTexto = 0.8;
+            const maxSizeTexto = 1.8;
+
+            $('#aumentar-letra').click(function(){
+                if(tamañoTitulo < maxSizeTitulo){
+                    tamañoTitulo += 0.2;
+                    $('#hero-title').css('font-size', (tamañoTitulo) + 'rem');
+                }
+                if(tamañoTexto < maxSizeTexto){
+                    tamañoTexto += 0.1;
+                    $('#hero-text').css('font-size', (tamañoTexto) + 'rem');
+                }
+            });
+
+            $('#reducir-letra').click(function(){
+                if(tamañoTitulo > minSizeTitulo){
+                    tamañoTitulo -= 0.2;
+                    $('#hero-title').css('font-size', (tamañoTitulo) + 'rem');
+                }
+                if(tamañoTexto > minSizeTexto){
+                    tamañoTexto -= 0.1;
+                    $('#hero-text').css('font-size', (tamañoTexto) + 'rem');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
